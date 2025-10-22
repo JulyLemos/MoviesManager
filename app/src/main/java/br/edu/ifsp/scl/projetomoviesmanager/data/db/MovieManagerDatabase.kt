@@ -9,7 +9,7 @@ import br.edu.ifsp.scl.projetomoviesmanager.data.model.Movie
 
 @Database(entities = [Movie::class, Genre::class], version = 1, exportSchema = false)
 abstract class MovieManagerDatabase : RoomDatabase() {
-    abstract fun movieDap(): MovieDao
+    abstract fun movieDao(): MovieDao
     abstract fun genreDao(): GenreDao
 
     companion object {

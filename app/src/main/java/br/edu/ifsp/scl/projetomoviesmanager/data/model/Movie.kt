@@ -21,7 +21,8 @@ data class Movie (
     val title: String,
     val releaseYear: Int,
     val duration: Int,
-    val watched: Boolean = false,
+    val studio: String,
+    val isWatched: Boolean = false,
     val userRating: Float? = null,
     val genreId: Int
 )

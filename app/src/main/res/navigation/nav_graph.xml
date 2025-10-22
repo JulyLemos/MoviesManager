@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.HomeFragment"
+        android:label="Gerenciador de Filmes"
+        tools:layout="@layout/fragment_home">
+
+        <action
+            android:id="@+id/action_homeFragment_to_addMovieFragment"
+            app:destination="@id/addMovieFragment" />
+
+        <action
+            android:id="@+id/action_homeFragment_to_editMovieFragment"
+            app:destination="@id/editMovieFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addMovieFragment"
+        android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.AddMovieFragment"
+        android:label="Novo Filme"
+        tools:layout="@layout/fragment_add_movie" />
+
+    <fragment
+        android:id="@+id/editMovieFragment"
+        android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.EditMovieFragment"
+        android:label="Detalhes do Filme"
+        tools:layout="@layout/fragment_add_movie">
+
+        <!-- ARGUMENTO OBRIGATÓRIO: O ID do filme para carregar os detalhes -->
+        <argument
+            android:name="movieId"
+            app:argType="integer" />
+    </fragment>
+</navigation>

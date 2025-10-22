@@ -29,6 +29,11 @@ android {
             )
         }
     }
+
+    buildFeatures {
+        dataBinding = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -50,6 +55,7 @@ dependencies {
 
     val room_version = "2.6.1"
     val lifecycle_version = "2.7.0"
+    val nav_version = "2.7.7"
 
     implementation("androidx.room:room-runtime:$room_version")
     ksp("androidx.room:room-compiler:$room_version")
@@ -61,5 +67,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata:${lifecycle_version}")
 
     implementation("androidx.activity:activity-ktx:1.9.0")
+
+    implementation("androidx.navigation:navigation-fragment-ktx:${nav_version}")
+    implementation("androidx.navigation:navigation-ui-ktx:${nav_version}")
+    implementation("androidx.fragment:fragment-ktx:1.6.2")
 
 }

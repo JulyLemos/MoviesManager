@@ -26,7 +26,7 @@ interface MovieDao {
     @Query("SELECT * FROM movie_table ORDER BY title ASC")
     fun getAllMoviesSortedByName(): LiveData<List<Movie>>
 
-    @Query("SELECT * FROM movie_table ORDER BY userRating DESC NULLS LAST, title ASC")
+    @Query("SELECT * FROM movie_table ORDER BY userRating DESC, title ASC")
     fun getAllMoviesSortedByRating(): LiveData<List<Movie>>
 
     @Query("SELECT * FROM movie_table WHERE title = :title")

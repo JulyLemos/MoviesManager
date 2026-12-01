@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView style="@style/DetailLabel" android:text="@string/label_title" />
+        <TextView android:id="@+id/value_title" style="@style/DetailValue" android:textStyle="bold" />
+
+        <TextView style="@style/DetailLabel" android:text="@string/label_year" />
+        <TextView android:id="@+id/value_year" style="@style/DetailValue" />
+
+        <TextView style="@style/DetailLabel" android:text="@string/label_genre" />
+        <TextView android:id="@+id/value_genre" style="@style/DetailValue" />
+
+        <TextView style="@style/DetailLabel" android:text="@string/label_studio" />
+        <TextView android:id="@+id/value_studio" style="@style/DetailValue" />
+
+        <TextView style="@style/DetailLabel" android:text="@string/label_duration" />
+        <TextView android:id="@+id/value_duration" style="@style/DetailValue" />
+
+        <TextView style="@style/DetailLabel" android:text="@string/label_status" />
+        <TextView android:id="@+id/value_watched" style="@style/DetailValue" />
+
+        <TextView style="@style/DetailLabel" android:text="@string/label_rating" />
+        <TextView android:id="@+id/value_rating" style="@style/DetailValue" />
+
+        <Button
+            android:id="@+id/button_edit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/action_edit" />
+
+        <Button
+            android:id="@+id/button_delete"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/action_delete"
+            android:textColor="?attr/colorError" />
+    </LinearLayout>
+</ScrollView>

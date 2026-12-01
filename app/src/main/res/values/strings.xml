@@ -1,5 +1,74 @@
 <resources>
     <string name="app_name">Projeto MoviesManager</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="app_title">Gerenciador de Filmes</string>
+
+    <!-- Títulos das telas -->
+    <string name="title_new_movie">Novo filme</string>
+    <string name="title_edit_movie">Editar filme</string>
+    <string name="title_movie_details">Detalhes do filme</string>
+    <string name="title_genres">Gêneros</string>
+
+    <!-- Home -->
+    <string name="sort_by">Ordenar por:</string>
+    <string name="sort_name">Nome</string>
+    <string name="sort_rating">Nota</string>
+    <string name="genres">Gêneros</string>
+    <string name="add_movie">Adicionar novo filme</string>
+    <string name="empty_movies">Nenhum filme cadastrado.\nToque em + para adicionar.</string>
+    <string name="movie_subtitle">%1$d • %2$s • %3$d min</string>
+    <string name="status_watched">ASSISTIDO</string>
+    <string name="status_pending">PENDENTE</string>
+    <string name="status_watched_full">Assistido</string>
+    <string name="status_pending_full">Ainda não assistido</string>
+    <string name="rating_none">Sem nota</string>
+    <string name="duration_minutes">%1$d minutos</string>
+
+    <!-- Formulário / detalhes -->
+    <string name="hint_title">Título (único)</string>
+    <string name="hint_year">Ano de lançamento</string>
+    <string name="hint_studio">Estúdio/Produtora</string>
+    <string name="hint_duration">Duração (minutos)</string>
+    <string name="hint_rating">Nota (0 a 10)</string>
+    <string name="helper_rating">Disponível após marcar como assistido</string>
+    <string name="label_genre">Gênero</string>
+    <string name="label_watched">Já assisti este filme</string>
+    <string name="label_title">Título</string>
+    <string name="label_year">Ano de lançamento</string>
+    <string name="label_studio">Estúdio/Produtora</string>
+    <string name="label_duration">Duração</string>
+    <string name="label_status">Situação</string>
+    <string name="label_rating">Nota</string>
+    <string name="new_genre">Novo gênero</string>
+
+    <!-- Ações -->
+    <string name="action_save">Salvar filme</string>
+    <string name="action_save_changes">Salvar alterações</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_add">Adicionar</string>
+    <string name="action_cancel">Cancelar</string>
+
+    <!-- Diálogos -->
+    <string name="dialog_new_genre_title">Novo gênero</string>
+    <string name="hint_genre_name">Nome do gênero</string>
+    <string name="dialog_delete_title">Confirmar exclusão</string>
+    <string name="dialog_delete_movie_message">Deseja excluir o filme \"%1$s\"?</string>
+    <string name="dialog_delete_genre_message">Deseja excluir o gênero \"%1$s\"?</string>
+
+    <!-- Mensagens -->
+    <string name="msg_movie_saved">Filme \"%1$s\" salvo com sucesso!</string>
+    <string name="msg_movie_updated">Filme \"%1$s\" atualizado.</string>
+    <string name="msg_movie_deleted">Filme \"%1$s\" excluído.</string>
+    <string name="msg_movie_not_found">Filme não encontrado.</string>
+    <string name="msg_genre_deleted">Gênero \"%1$s\" excluído.</string>
+    <string name="msg_genre_in_use">Não é possível excluir \"%1$s\": existem filmes cadastrados com esse gênero.</string>
+    <string name="msg_genre_invalid_or_duplicate">Informe um nome de gênero válido e que ainda não exista.</string>
+
+    <!-- Erros de validação -->
+    <string name="error_required">Campo obrigatório</string>
+    <string name="error_duplicate_title">Já existe um filme com este título.</string>
+    <string name="error_year">Informe um ano entre %1$d e %2$d</string>
+    <string name="error_duration">Informe uma duração maior que zero</string>
+    <string name="error_rating">A nota deve estar entre 0 e 10</string>
+    <string name="error_genre">Selecione um gênero (cadastre um se a lista estiver vazia).</string>
 </resources>

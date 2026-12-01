@@ -8,33 +8,40 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.HomeFragment"
-        android:label="Gerenciador de Filmes"
-        tools:layout="@layout/fragment_home">
-
-        <action
-            android:id="@+id/action_homeFragment_to_addMovieFragment"
-            app:destination="@id/addMovieFragment" />
-
-        <action
-            android:id="@+id/action_homeFragment_to_editMovieFragment"
-            app:destination="@id/editMovieFragment" />
-    </fragment>
+        android:label="@string/app_title"
+        tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/addMovieFragment"
-        android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.AddMovieFragment"
-        android:label="Novo Filme"
-        tools:layout="@layout/fragment_add_movie" />
+        android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.MovieFormFragment"
+        android:label="@string/title_new_movie"
+        tools:layout="@layout/fragment_movie_form" />
 
     <fragment
         android:id="@+id/editMovieFragment"
-        android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.EditMovieFragment"
-        android:label="Detalhes do Filme"
-        tools:layout="@layout/fragment_add_movie">
-
-        <!-- ARGUMENTO OBRIGATÓRIO: O ID do filme para carregar os detalhes -->
+        android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.MovieFormFragment"
+        android:label="@string/title_edit_movie"
+        tools:layout="@layout/fragment_movie_form">
         <argument
             android:name="movieId"
+            android:defaultValue="0"
             app:argType="integer" />
     </fragment>
+
+    <fragment
+        android:id="@+id/movieDetailFragment"
+        android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.MovieDetailFragment"
+        android:label="@string/title_movie_details"
+        tools:layout="@layout/fragment_movie_detail">
+        <argument
+            android:name="movieId"
+            android:defaultValue="0"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/genresFragment"
+        android:name="br.edu.ifsp.scl.projetomoviesmanager.ui.fragments.GenresFragment"
+        android:label="@string/title_genres"
+        tools:layout="@layout/fragment_genres" />
 </navigation>

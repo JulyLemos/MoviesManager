@@ -1,39 +1,34 @@
 package br.edu.ifsp.scl.projetomoviesmanager
 
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.lifecycleScope
-import br.edu.ifsp.scl.projetomoviesmanager.data.db.MovieManagerDatabase
-import br.edu.ifsp.scl.projetomoviesmanager.data.repository.GenreRepository
-import br.edu.ifsp.scl.projetomoviesmanager.data.repository.MovieRepository
-import br.edu.ifsp.scl.projetomoviesmanager.ui.viewmodel.MovieViewModelFactory
-import br.edu.ifsp.scl.projetomoviesmanager.ui.viewmodel.MoviesViewModel
-import kotlinx.coroutines.launch
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupWithNavController
+import com.google.android.material.appbar.MaterialToolbar
 
 class MainActivity : AppCompatActivity() {
 
-    private val moviesViewModel: MoviesViewModel by viewModels {
-        val database = MovieManagerDatabase.getDatabase(applicationContext)
-        val movieRepo = MovieRepository(database.movieDao())
-        val genreRepo = GenreRepository(database.genreDao())
-        MovieViewModelFactory(movieRepo, genreRepo)
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        populateInitialGenres()
-    }
 
-    private fun populateInitialGenres() {
-        lifecycleScope.launch {
-            moviesViewModel.insertGenre("Aventura")
-            moviesViewModel.insertGenre("Ação")
-            moviesViewModel.insertGenre("Comédia")
+        // Evita que o conteúdo fique atrás da barra de status/navegação e do teclado.
+        val root = findViewById<View>(R.id.root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            )
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
         }
+
+        val navHost = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        findViewById<MaterialToolbar>(R.id.toolbar).setupWithNavController(navHost.navController)
     }
 }

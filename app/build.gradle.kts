@@ -29,7 +29,8 @@ android {
     }
 
     buildFeatures {
-        dataBinding = true
+        //dataBinding = true
+        viewBinding = true
     }
 
     compileOptions {
@@ -64,10 +65,11 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:${lifecycle_version}")
     implementation("androidx.lifecycle:lifecycle-livedata:${lifecycle_version}")
 
-    implementation("androidx.activity:activity-ktx:1.9.0")
+    //implementation("androidx.activity:activity-ktx:1.9.0")
 
     implementation("androidx.navigation:navigation-fragment-ktx:${nav_version}")
     implementation("androidx.navigation:navigation-ui-ktx:${nav_version}")
     implementation("androidx.fragment:fragment-ktx:1.6.2")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
 
 }
